@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistemas Inteligentes: Observatorio Socioeconómico ODS 1. Comparativa dual entre Sistemas Expertos y Lógica Difusa Mamdani con microdatos ENAHO / SISFOH.">
+  <title>Sistemas Inteligentes: Observatorio Socioeconómico ODS 1</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR (STICKY NAVBAR)
+       ========================================================================= -->
+  <nav class="landing-navbar" id="landing-navbar">
+    <div class="navbar-container">
+      
+      <!-- Brand & Título -->
+      <a href="#hero" class="navbar-brand">
+        <div class="brand-badge-pill">
+          <span class="badge-dot-live"></span>
+          <span>ODS 1</span>
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-title">Sistemas Inteligentes</span>
+          <span class="brand-subtitle">Observatorio Socioeconómico ODS 1</span>
+        </div>
+      </a>
+
+      <!-- Menú de Enlaces a Secciones (Desacoplado y sin quiebres de línea) -->
+      <div class="navbar-menu" id="navbar-menu">
+        <a href="#hero" class="nav-link active" data-target="hero">Inicio</a>
+        <a href="#comparativa" class="nav-link" data-target="comparativa">Comparativa</a>
+        <a href="#sistema-experto" class="nav-link" data-target="sistema-experto">S. Experto</a>
+        <a href="#sistema-difuso" class="nav-link" data-target="sistema-difuso">S. Difuso</a>
+        <a href="#machine-learning" class="nav-link" data-target="machine-learning">Machine Learning</a>
+        <a href="#auditoria" class="nav-link" data-target="auditoria">Auditoría</a>
+      </div>
+
+      <!-- Acciones de Cabecera -->
+      <div class="navbar-actions">
+        <a href="ml_pobreza_ods1.ipynb" download class="btn-navbar-download btn-navbar-ml" title="Descargar cuaderno de Machine Learning para Google Colab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Colab ML (.ipynb)</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       BARRA STICKY DE CASOS ENAHO (PERSISTENTE AL DESPLAZARSE POR LA PÁGINA)
+       ========================================================================= -->
+  <aside class="sticky-cases-bar" id="sticky-cases-bar" aria-label="Selector rápido de casos">
+    <div class="sticky-cases-container">
+      <div class="sticky-cases-lead">
+        <span class="sync-dot"></span>
+        <span class="sticky-cases-title">Casos ENAHO:</span>
+      </div>
+      <div class="sticky-cases-pills">
+        <button class="sticky-case-pill active" id="sticky-caso-1" onclick="cargarCaso(1)" title="Gasto S/ 210, piso tierra, sin luz, 3 menores">
+          <span class="pill-dot dot-danger"></span>
+          <span class="pill-name">Caso 1:</span>
+          <span class="pill-desc">Rural Crítico</span>
+        </button>
+        <button class="sticky-case-pill" id="sticky-caso-2" onclick="cargarCaso(2)" title="Gasto S/ 329, sin red eléctrica, saneamiento precario">
+          <span class="pill-dot dot-warning"></span>
+          <span class="pill-name">Caso 2:</span>
+          <span class="pill-desc">Urbano Vulnerable</span>
+        </button>
+        <button class="sticky-case-pill" id="sticky-caso-3" onclick="cargarCaso(3)" title="Gasto S/ 1220, vivienda propia con todos los servicios">
+          <span class="pill-dot dot-success"></span>
+          <span class="pill-name">Caso 3:</span>
+          <span class="pill-desc">Consolidado</span>
+        </button>
+        <button class="sticky-case-pill" id="sticky-caso-4" onclick="cargarCaso(4)" title="Gasto sobre LPT (178.9%), pero sin agua ni luz y hacinado">
+          <span class="pill-dot dot-purple"></span>
+          <span class="pill-name">Caso 4:</span>
+          <span class="pill-desc">Paradoja</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       SECCIÓN 1: HERO / PRESENTACIÓN & PRESETS DE CASOS ENAHO
+       ========================================================================= -->
+  <header class="hero-section" id="hero">
+    <div class="hero-container">
+      
+      <!-- Insignia Institucional Sutil -->
+      <div class="hero-badge-wrap">
+        <span class="hero-institution-badge">
+          <span class="hero-badge-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <span>UNMSM FISI &bull; Escuela Profesional de Ingeniería de Sistemas</span>
+          <span class="badge-dot-sep"></span>
+          <span class="badge-accent-text">Sistemas Inteligentes</span>
+        </span>
+      </div>
+
+      <!-- Título Principal y Claim -->
+      <h1 class="hero-title">
+        Observatorio Socioeconómico <span class="gradient-text">ODS 1</span>
+      </h1>
+      <p class="hero-subtitle">
+        Focalización y Priorización de Subsidios Sociales con Inteligencia Artificial Dual
+      </p>
+
+      <p class="hero-description">
+        Evaluación multidimensional simultánea contrastando el <strong>Sistema Experto Determinista</strong> (30 Reglas de Producción en 3 Capas de Salience) frente al <strong>Sistema de Inferencia Difusa Mamdani</strong> (27 Reglas con Baricentro Puro) sobre microdatos reales de la ENAHO / SISFOH.
+      </p>
+
+      <!-- Barra Minimalista de Métricas (Stats Deck) -->
+      <div class="hero-stats-deck">
+        <div class="stat-pill">
+          <div class="stat-pill-icon stat-icon-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="stat-pill-text">
+            <span class="stat-pill-val">30 Reglas</span>
+            <span class="stat-pill-lbl">Sistema Experto (3 Capas)</span>
+          </div>
+        </div>
+
+        <div class="stat-pill">
+          <div class="stat-pill-icon stat-icon-emerald">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <div class="stat-pill-text">
+            <span class="stat-pill-val">27 Reglas</span>
+            <span class="stat-pill-lbl">Sistema Difuso (Mamdani)</span>
+          </div>
+        </div>
+
+        <div class="stat-pill">
+          <div class="stat-pill-icon stat-icon-purple">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-pill-text">
+            <span class="stat-pill-val">4 Hogares</span>
+            <span class="stat-pill-lbl">Microdatos ENAHO 2025</span>
+          </div>
+        </div>
+
+        <div class="stat-pill">
+          <div class="stat-pill-icon stat-icon-indigo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+          </div>
+          <div class="stat-pill-text">
+            <span class="stat-pill-val">2,973 Hogares</span>
+            <span class="stat-pill-lbl">Machine Learning (BID)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segmented Deck: Selector de Casos ENAHO -->
+      <div class="hero-presets-deck">
+        <div class="presets-deck-header">
+          <div class="deck-title-group">
+            <span class="deck-kicker">MUESTRA DE VALIDACIÓN EMPÍRICA</span>
+            <h3 class="deck-title">Seleccione un hogar ENAHO para evaluar en tiempo real</h3>
+          </div>
+          <div class="deck-sync-indicator">
+            <span class="sync-pulse-dot"></span>
+            <span>Sincronización Dual Activa</span>
+          </div>
+        </div>
+
+        <div class="presets-grid-deck">
+          <button class="preset-card active" id="preset-caso-1" onclick="cargarCaso(1)">
+            <div class="preset-accent-bar bar-danger"></div>
+            <div class="preset-header">
+              <span class="preset-pill pill-danger">Caso 1</span>
+              <span class="preset-type">Rural Crítico</span>
+            </div>
+            <div class="preset-desc">Gasto S/ 210, piso tierra, sin luz, 3 menores a cargo.</div>
+            <div class="preset-meta-tags">
+              <span class="meta-tag">R_Gasto: <strong>61.3%</strong></span>
+              <span class="meta-tag">ICVS: <strong>8.0 pts</strong></span>
+              <span class="meta-tag">TD: <strong>1.50</strong></span>
+            </div>
+          </button>
+
+          <button class="preset-card" id="preset-caso-2" onclick="cargarCaso(2)">
+            <div class="preset-accent-bar bar-warning"></div>
+            <div class="preset-header">
+              <span class="preset-pill pill-warning">Caso 2</span>
+              <span class="preset-type">Urbano Vulnerable</span>
+            </div>
+            <div class="preset-desc">Gasto S/ 329, sin red eléctrica, saneamiento precario.</div>
+            <div class="preset-meta-tags">
+              <span class="meta-tag">R_Gasto: <strong>76.9%</strong></span>
+              <span class="meta-tag">ICVS: <strong>5.0 pts</strong></span>
+              <span class="meta-tag">TD: <strong>0.50</strong></span>
+            </div>
+          </button>
+
+          <button class="preset-card" id="preset-caso-3" onclick="cargarCaso(3)">
+            <div class="preset-accent-bar bar-success"></div>
+            <div class="preset-header">
+              <span class="preset-pill pill-success">Caso 3</span>
+              <span class="preset-type">Urbano Consolidado</span>
+            </div>
+            <div class="preset-desc">Gasto S/ 1220, vivienda propia con todos los servicios.</div>
+            <div class="preset-meta-tags">
+              <span class="meta-tag">R_Gasto: <strong>214.8%</strong></span>
+              <span class="meta-tag">ICVS: <strong>0.0 pts</strong></span>
+              <span class="meta-tag">TD: <strong>1.00</strong></span>
+            </div>
+          </button>
+
+          <button class="preset-card" id="preset-caso-4" onclick="cargarCaso(4)">
+            <div class="preset-accent-bar bar-purple"></div>
+            <div class="preset-header">
+              <span class="preset-pill pill-purple">Caso 4</span>
+              <span class="preset-type">Paradoja Multidimensional</span>
+            </div>
+            <div class="preset-desc">Gasto monetario sobre LPT (178.9%), pero sin agua ni luz y hacinado.</div>
+            <div class="preset-meta-tags">
+              <span class="meta-tag">R_Gasto: <strong>178.9%</strong></span>
+              <span class="meta-tag">ICVS: <strong>7.0 pts</strong></span>
+              <span class="meta-tag">TD: <strong>1.50</strong></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECCIÓN 2: EVALUACIÓN COMPARATIVA DUAL (CARA A CARA)
+       ========================================================================= -->
+  <section class="landing-section" id="comparativa">
+    <div class="section-container">
+      
+      <div class="section-header-center">
+        <span class="section-eyebrow">DIAGNÓSTICO SIMULTÁNEO</span>
+        <h2 class="section-title">Evaluación Comparativa: Duelo de Paradigmas</h2>
+        <p class="section-lead">
+          Contraste directo del mismo hogar diagnosticado bajo dos enfoques de Inteligencia Artificial: clasificación binaria por reglas del Sistema Experto frente a inferencia continua con incertidumbre del Sistema Difuso Mamdani.
+        </p>
+      </div>
+
+      <!-- Tarjetas Cara a Cara -->
+      <div class="dual-eval-grid">
+        
+        <!-- Tarjeta 1: Sistema Experto (Determinista) -->
+        <div class="eval-card eval-card-expert">
+          <div class="eval-card-header">
+            <div class="eval-badge badge-expert-tag">PARADIGMA 1 &bull; LÓGICA DETERMINISTA</div>
+            <h3 class="eval-card-title">Sistema Experto</h3>
+            <p class="eval-card-sub">Motor Forward Chaining con 3 capas y salience jerárquico</p>
+          </div>
+          
+          <div class="eval-status-box">
+            <div class="eval-status-row-top">
+              <span class="eval-status-label">Dictamen Oficial CSE:</span>
+              <div class="eval-status-val status-expert-val" id="comp-clips-val">Pobreza Extrema</div>
+            </div>
+            <div class="status-discrete-badge">
+              <span class="discrete-dot"></span>
+              <span>Corte Rígido por Línea Monetaria</span>
+            </div>
+          </div>
+
+          <div class="eval-details-list">
+            <div class="eval-detail-row">
+              <span class="detail-name">Tramo Monetario (R01-R03):</span>
+              <strong id="exp-fact-tramo">Bajo LPE (Gasto &lt; LPE)</strong>
+            </div>
+            <div class="eval-detail-row">
+              <span class="detail-name">Tasa Dependencia (R04-R06):</span>
+              <strong id="exp-fact-dep">Alta (TD &gt; 1.0)</strong>
+            </div>
+            <div class="eval-detail-row">
+              <span class="detail-name">Privaciones Materiales (R24):</span>
+              <strong id="exp-fact-priv">8 / 9 pts (Vulnerabilidad Alta)</strong>
+            </div>
+            <div class="eval-detail-row alert-row" id="exp-alert-container">
+              <span class="detail-name">Alerta de Gestión (R28-R30):</span>
+              <strong id="exp-fact-alerta">Atención Prioritaria (R28)</strong>
+            </div>
+          </div>
+
+          <div class="eval-policy-box policy-expert">
+            <span class="policy-tag">Asignación Social Rígida (Todo o Nada):</span>
+            <p id="exp-policy-text">
+              Hogar focalizado bajo la línea monetaria. Asignación total (100%) de subsidios directos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Sistema Difuso (Mamdani) -->
+        <div class="eval-card eval-card-fuzzy">
+          <div class="eval-card-header">
+            <div class="eval-badge badge-fuzzy-tag">PARADIGMA 2 &bull; LÓGICA CONTINUA</div>
+            <h3 class="eval-card-title">Sistema Difuso Mamdani</h3>
+            <p class="eval-card-sub">Inferencia multivariada con T-Norma Min, S-Norma Max y Baricentro</p>
+          </div>
+
+          <div class="eval-status-box">
+            <div class="eval-status-row-top">
+              <span class="eval-status-label">Índice de Vulnerabilidad Socioeconómica (IVS):</span>
+              <div class="eval-status-val eval-fuzzy-val">
+                <span class="metric-number-inline" id="out-ivs-val">87.0%</span>
+                <span class="category-badge badge-urgente" id="out-category-badge">Urgente</span>
+              </div>
+            </div>
+            <!-- Medidor visual de progreso continuo -->
+            <div class="ivs-progress-track">
+              <div class="ivs-progress-fill" id="comp-ivs-progress-fill" style="width: 87%;"></div>
+            </div>
+          </div>
+
+          <div class="eval-details-list">
+            <div class="eval-detail-row">
+              <span class="detail-name">Membresía Gasto:</span>
+              <strong id="fuzzy-eval-gasto">Crítico: 0.55 | Vuln: 0.21</strong>
+            </div>
+            <div class="eval-detail-row">
+              <span class="detail-name">Membresía Carencias:</span>
+              <strong id="fuzzy-eval-carencia">Severo: 1.00</strong>
+            </div>
+            <div class="eval-detail-row">
+              <span class="detail-name">Membresía Dependencia:</span>
+              <strong id="fuzzy-eval-dep">Alta: 0.86</strong>
+            </div>
+            <div class="eval-detail-row highlight-row">
+              <span class="detail-name">Reglas Disparadas:</span>
+              <strong id="fuzzy-eval-rules">2 reglas activas (&alpha; &gt; 0)</strong>
+            </div>
+          </div>
+
+          <div class="eval-policy-box policy-fuzzy">
+            <span class="policy-tag">Acción de Política Gradual:</span>
+            <p id="out-policy-text">
+              Asignación prioritaria inmediata de Bono Alimentario de Emergencia, empadronamiento en Programa Juntos y tarifa social eléctrica.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Banner de la Paradoja Multidimensional (Visible únicamente en Caso 4) -->
+      <div class="paradox-callout-box" id="paradox-callout-box" style="display: none;">
+        <div class="paradox-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="paradox-content">
+          <h4>Resolución del Efecto Acantilado y la Paradoja Multidimensional (Caso 4)</h4>
+          <p>
+            Bajo el enfoque monetario convencional (Línea de Pobreza), un hogar con gasto superior a la canasta básica es catalogado como <em>"No Pobre"</em> y queda 100% excluido de transferencias sociales. Sin embargo, en la realidad, este hogar puede carecer de agua potable, electricidad y tener piso de tierra con 3 menores a cargo.
+            El <strong>Sistema Difuso Mamdani</strong> evalúa simultáneamente las 3 dimensiones y le otorga un <strong>IVS del 62.5% (Prioridad Alta)</strong>, superando el corte binario injusto.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECCIÓN 3: MOTOR DEL SISTEMA EXPERTO (30 REGLAS)
+       ========================================================================= -->
+  <section class="landing-section" id="sistema-experto">
+    <div class="section-container">
+      
+      <div class="section-header-center">
+        <span class="section-eyebrow">ARQUITECTURA DE RAZONAMIENTO</span>
+        <h2 class="section-title">Pipeline del Sistema Experto (30 Reglas)</h2>
+        <p class="section-lead">
+          Encadenamiento hacia adelante (<em>Forward Chaining</em>) en 3 capas jerárquicas con control de prioridad (<em>salience</em>). Las reglas activas para el hogar evaluado se iluminan dinámicamente en tiempo real:
+        </p>
+      </div>
+
+      <!-- Pipeline Interactivo de 3 Capas -->
+      <div class="expert-pipeline-grid">
+        
+        <!-- Capa 1 -->
+        <div class="pipeline-step-card" id="step-capa-1">
+          <div class="step-card-header header-capa1">
+            <div class="step-badge">ETAPA 1 &bull; SALIENCE 100</div>
+            <h4 class="step-title">Insumos y Tramos</h4>
+            <p class="step-sub">Infiere tramos de gasto, tasa de dependencia y condición de hacinamiento.</p>
+          </div>
+          <div class="step-chips-container">
+            <span class="rule-chip" data-rule="R01"><span class="chip-id">R01</span> Bajo LPE</span>
+            <span class="rule-chip" data-rule="R02"><span class="chip-id">R02</span> Entre LPE-LPT</span>
+            <span class="rule-chip" data-rule="R03"><span class="chip-id">R03</span> Sobre LPT</span>
+            <span class="rule-chip" data-rule="R04"><span class="chip-id">R04</span> Dep. Alta</span>
+            <span class="rule-chip" data-rule="R05"><span class="chip-id">R05</span> Dep. Media</span>
+            <span class="rule-chip" data-rule="R06"><span class="chip-id">R06</span> Dep. Baja</span>
+            <span class="rule-chip" data-rule="R07"><span class="chip-id">R07</span> Hacinamiento Sí</span>
+            <span class="rule-chip" data-rule="R08"><span class="chip-id">R08</span> Hacinamiento No</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <!-- Capa 2 -->
+        <div class="pipeline-step-card" id="step-capa-2">
+          <div class="step-card-header header-capa2">
+            <div class="step-badge">ETAPA 2 &bull; SALIENCE 50 / 45</div>
+            <h4 class="step-title">Privaciones INEI</h4>
+            <p class="step-sub">Detecta carencias directas (agua, luz, piso), vulnerabilidad acumulada y score ICVS.</p>
+          </div>
+          <div class="step-chips-container">
+            <span class="rule-chip" data-rule="R09"><span class="chip-id">R09</span> Hab. Crítica</span>
+            <span class="rule-chip" data-rule="R12"><span class="chip-id">R12</span> Sin Luz</span>
+            <span class="rule-chip" data-rule="R15"><span class="chip-id">R15</span> Sin Agua Red</span>
+            <span class="rule-chip" data-rule="R16"><span class="chip-id">R16</span> Saneamiento</span>
+            <span class="rule-chip" data-rule="R19"><span class="chip-id">R19</span> Menores Exp.</span>
+            <span class="rule-chip" data-rule="R24"><span class="chip-id">R24</span> Score ICVS</span>
+            <span class="rule-chip" data-rule="R25"><span class="chip-id">R25</span> Vuln. Baja</span>
+            <span class="rule-chip" data-rule="R26"><span class="chip-id">R26</span> Vuln. Media</span>
+            <span class="rule-chip" data-rule="R27"><span class="chip-id">R27</span> Vuln. Alta</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <!-- Capa 3 -->
+        <div class="pipeline-step-card" id="step-capa-3">
+          <div class="step-card-header header-capa3">
+            <div class="step-badge">ETAPA 3 &bull; SALIENCE 40 &rarr; 10</div>
+            <h4 class="step-title">Dictamen y Alertas</h4>
+            <p class="step-sub">Emite el dictamen legal oficial del SISFOH y activa salvaguardas contra exclusión.</p>
+          </div>
+          <div class="step-chips-container">
+            <span class="rule-chip" data-rule="R21"><span class="chip-id">R21</span> Pobreza Extrema</span>
+            <span class="rule-chip" data-rule="R22"><span class="chip-id">R22</span> Pobreza No Ext.</span>
+            <span class="rule-chip" data-rule="R23"><span class="chip-id">R23</span> No Pobre</span>
+            <span class="rule-chip" data-rule="R28"><span class="chip-id">R28</span> Alerta Atención</span>
+            <span class="rule-chip" data-rule="R29"><span class="chip-id">R29</span> Alerta Seguimiento</span>
+            <span class="rule-chip" data-rule="R30"><span class="chip-id">R30</span> Alerta Exclusión</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Inspector de Memoria de Trabajo (Working Memory) -->
+      <div class="expert-inspector-card">
+        <div class="inspector-header">
+          <div class="inspector-controls">
+            <span class="dot-btn dot-red"></span>
+            <span class="dot-btn dot-yellow"></span>
+            <span class="dot-btn dot-green"></span>
+            <span class="inspector-title">Inspector de Memoria de Trabajo &bull; Hechos en Tiempo Real (Working Memory Facts)</span>
+          </div>
+          <span class="inspector-status-badge">
+            <span class="live-pulse-dot"></span> Live Asserted Facts
+          </span>
+        </div>
+        <div class="expert-facts-terminal" id="expert-wm-facts">
+          <!-- Hechos assertados en tiempo real por app.js -->
+        </div>
+      </div>
+
+      <!-- Barra de Descarga del Archivo del Sistema Experto -->
+      <div class="expert-source-action">
+        <div class="action-text">
+          <strong>Reglas de Producción Formales:</strong>
+          <span>Descargue el archivo de definición con las 30 reglas formales <code>(defrules)</code>, prioridades <code>(salience)</code> y hechos iniciales.</span>
+        </div>
+        <a href="cse_sistema_experto.clp" download class="btn-clips-download">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar Reglas (.clp)
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECCIÓN 4: MOTOR DEL SISTEMA DIFUSO (27 REGLAS MAMDANI)
+       ========================================================================= -->
+  <section class="landing-section section-elevated" id="sistema-difuso">
+    <div class="section-container">
+      
+      <div class="section-header-center">
+        <span class="section-eyebrow">MOTOR DIFUSO INTERACTIVO</span>
+        <h2 class="section-title">Motor del Sistema Difuso (27 Reglas)</h2>
+        <p class="section-lead">
+          Ajuste los controles deslizantes o utilice las calculadoras integradas para simular cualquier hogar y visualizar en tiempo real las funciones de pertenencia y la curva de desfuzificación por centroide.
+        </p>
+      </div>
+
+      <!-- Grid Principal del Simulador: Entradas vs Superficie Agregada -->
+      <div class="simulator-main-grid">
+        
+        <!-- Columna Izquierda: Controles de Entrada -->
+        <div class="card simulator-inputs-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="icon-circle icon-input">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <div>
+                <h3 class="card-title">1. Variables de Entrada (Insumos)</h3>
+                <p class="card-subtitle">Desplace los deslizadores o abra los desgloses en soles</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            
+            <!-- Variable 1: R_Gasto -->
+            <div class="input-group">
+              <div class="input-header">
+                <label for="slider-gasto" class="input-label">
+                  <strong>1. Cobertura de Línea de Pobreza</strong>
+                  <span class="label-formula">(Gasto per cápita / LPT &times; 100%)</span>
+                </label>
+                <div class="input-value-badge" id="badge-gasto-val">61.3%</div>
+              </div>
+              <input type="range" id="slider-gasto" min="0" max="250" step="0.5" value="61.3" class="custom-range" oninput="actualizarInferencia()">
+              <div class="range-marks">
+                <span>0% (Indigencia)</span>
+                <span>100% (LPT)</span>
+                <span>250% (Holgado)</span>
+              </div>
+              
+              <!-- Membresías activas de Entrada 1 -->
+              <div class="membership-tags" id="tags-gasto">
+                <span class="mf-tag" data-tag="Critico">Crítico: <strong>0.55</strong></span>
+                <span class="mf-tag" data-tag="Vulnerable">Vulnerable: <strong>0.18</strong></span>
+                <span class="mf-tag" data-tag="Suficiente">Suficiente: <strong>0.00</strong></span>
+              </div>
+
+              <!-- Gráfica SVG interactiva de Entrada 1 -->
+              <div class="chart-container mini-chart">
+                <svg id="svg-gasto" viewBox="0 0 360 135"></svg>
+              </div>
+
+              <!-- Calculadora Monetaria Rápida (Soles a %) -->
+              <details class="privations-collapse">
+                <summary>Desglosar gasto en Soles (Calculadora monetaria)</summary>
+                <div class="inline-calc-box">
+                  <div class="calc-grid-2">
+                    <div class="calc-col">
+                      <label for="calc-inp-gasto">Gasto mensual pc (S/):</label>
+                      <input type="number" id="calc-inp-gasto" value="210.16" step="10" oninput="calcularGastoDesdeSoles()">
+                    </div>
+                    <div class="calc-col">
+                      <label for="calc-inp-lpt">Línea de Pobreza LPT (S/):</label>
+                      <input type="number" id="calc-inp-lpt" value="342.91" step="10" oninput="calcularGastoDesdeSoles()">
+                    </div>
+                  </div>
+                  <div class="calc-badge-res" id="calc-gasto-formula">
+                    Ratio: (S/ 210.16 &divide; S/ 342.91) &times; 100% = <strong>61.3%</strong>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <hr class="separator">
+
+            <!-- Variable 2: ICVS -->
+            <div class="input-group">
+              <div class="input-header">
+                <label for="slider-carencia" class="input-label">
+                  <strong>2. Carencias de Servicios y Vivienda (ICVS)</strong>
+                  <span class="label-formula">(0 = Óptimo, 9 = Extremo)</span>
+                </label>
+                <div class="input-value-badge" id="badge-carencia-val">8.0 pts</div>
+              </div>
+              <input type="range" id="slider-carencia" min="0" max="9" step="0.5" value="8.0" class="custom-range" oninput="actualizarInferencia()">
+              <div class="range-marks">
+                <span>0 (Sin privaciones)</span>
+                <span>4.5 (Moderado)</span>
+                <span>9 (Extremo)</span>
+              </div>
+
+              <!-- Membresías activas de Entrada 2 -->
+              <div class="membership-tags" id="tags-carencia">
+                <span class="mf-tag" data-tag="Bajo">Bajo: <strong>0.00</strong></span>
+                <span class="mf-tag" data-tag="Moderado">Moderado: <strong>0.00</strong></span>
+                <span class="mf-tag" data-tag="Severo">Severo: <strong>1.00</strong></span>
+              </div>
+
+              <!-- Gráfica SVG interactiva de Entrada 2 -->
+              <div class="chart-container mini-chart">
+                <svg id="svg-carencia" viewBox="0 0 360 135"></svg>
+              </div>
+
+              <!-- Selector rápido de privaciones ENAHO -->
+              <details class="privations-collapse">
+                <summary>Desglosar privaciones ENAHO (Checklist de carencias)</summary>
+                <div class="privations-checklist">
+                  <label><input type="checkbox" id="chk-piso" onchange="calcularIcvsDesdeChecks()"> Piso predominantemente de tierra (+1.0 pt)</label>
+                  <label><input type="checkbox" id="chk-hacinamiento" onchange="calcularIcvsDesdeChecks()"> Hacinamiento: &gt;3 personas/habitación (+1.0 pt)</label>
+                  <label><input type="checkbox" id="chk-luz" onchange="calcularIcvsDesdeChecks()"> Sin conexión eléctrica (+3.0 pts)</label>
+                  <label><input type="checkbox" id="chk-agua" onchange="calcularIcvsDesdeChecks()"> Sin agua de red pública (+1.0 pt)</label>
+                  <label><input type="checkbox" id="chk-saneamiento" onchange="calcularIcvsDesdeChecks()"> Saneamiento inadecuado (+1.0 pt)</label>
+                  <label><input type="checkbox" id="chk-combustible" onchange="calcularIcvsDesdeChecks()"> Cocina con leña o carbón (+1.0 pt)</label>
+                  <label><input type="checkbox" id="chk-internet" onchange="calcularIcvsDesdeChecks()"> Sin servicio de internet (+1.0 pt)</label>
+                </div>
+              </details>
+            </div>
+
+            <hr class="separator">
+
+            <!-- Variable 3: TD -->
+            <div class="input-group">
+              <div class="input-header">
+                <label for="slider-dep" class="input-label">
+                  <strong>3. Tasa de Dependencia Demográfica (TD)</strong>
+                  <span class="label-formula">(Menores + Mayores) / Miembros Activos</span>
+                </label>
+                <div class="input-value-badge" id="badge-dep-val">1.50</div>
+              </div>
+              <input type="range" id="slider-dep" min="0" max="3" step="0.05" value="1.50" class="custom-range" oninput="actualizarInferencia()">
+              <div class="range-marks">
+                <span>0.0 (Sin dependientes)</span>
+                <span>1.0 (1 dep / activo)</span>
+                <span>3.0 (Alta carga)</span>
+              </div>
+
+              <!-- Membresías activas de Entrada 3 -->
+              <div class="membership-tags" id="tags-dep">
+                <span class="mf-tag" data-tag="Baja">Baja: <strong>0.00</strong></span>
+                <span class="mf-tag" data-tag="Media">Media: <strong>0.00</strong></span>
+                <span class="mf-tag" data-tag="Alta">Alta: <strong>0.80</strong></span>
+              </div>
+
+              <!-- Gráfica SVG interactiva de Entrada 3 -->
+              <div class="chart-container mini-chart">
+                <svg id="svg-dep" viewBox="0 0 360 135"></svg>
+              </div>
+
+              <!-- Calculadora Demográfica Interactiva -->
+              <details class="privations-collapse">
+                <summary>Desglosar miembros del hogar (Calculadora demográfica)</summary>
+                <div class="inline-calc-box">
+                  <div class="calc-grid-3">
+                    <div class="calc-col">
+                      <label for="calc-inp-menores">Menores (&lt;15):</label>
+                      <input type="number" id="calc-inp-menores" value="3" min="0" max="15" oninput="calcularDesdePersonas()">
+                    </div>
+                    <div class="calc-col">
+                      <label for="calc-inp-mayores">Mayores (&ge;60):</label>
+                      <input type="number" id="calc-inp-mayores" value="0" min="0" max="10" oninput="calcularDesdePersonas()">
+                    </div>
+                    <div class="calc-col">
+                      <label for="calc-inp-activos">Activos (15-59):</label>
+                      <input type="number" id="calc-inp-activos" value="2" min="1" max="15" oninput="calcularDesdePersonas()">
+                    </div>
+                  </div>
+                  <div class="calc-badge-res" id="calc-dep-formula">
+                    Cálculo: (3 menores + 0 mayores) &divide; 2 activos = <strong>1.50 dependientes por activo</strong>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Gráfica de Salida y Reglas Disparadas -->
+        <div class="card simulator-output-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="icon-circle icon-output">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3 class="card-title">2. Superficie Agregada y Desfuzificación</h3>
+                <p class="card-subtitle">T-Norma Min, S-Norma Max y Centroide de Gravedad (COG)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            
+            <!-- Diagnóstico y Dictamen de Salida del Sistema Difuso -->
+            <div class="simulator-verdict-box">
+              <div class="verdict-top-row">
+                <div class="verdict-main-meta">
+                  <span class="verdict-label">Índice de Vulnerabilidad Socioeconómica (IVS):</span>
+                  <div class="verdict-val-group">
+                    <span class="verdict-num" id="sim-ivs-val">87.0%</span>
+                    <span class="category-badge badge-urgente" id="sim-category-badge">Urgente</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medidor visual de progreso continuo -->
+              <div class="ivs-progress-track">
+                <div class="ivs-progress-fill" id="sim-ivs-progress-fill" style="width: 87%;"></div>
+              </div>
+
+              <!-- Acción de Política Social Gradual -->
+              <div class="simulator-policy-box">
+                <span class="policy-tag">Acción de Política Social Gradual:</span>
+                <p id="sim-policy-text">
+                  Asignación prioritaria inmediata de Bono Alimentario de Emergencia, empadronamiento en Programa Juntos y tarifa social eléctrica.
+                </p>
+              </div>
+            </div>
+
+            <!-- Output Defuzzification Curve Chart -->
+            <div class="defuzz-section">
+              <div class="defuzz-header">
+                <h4 class="section-subtitle">Curva Agregada del IVS &bull; Centroide Puro</h4>
+                <span class="defuzz-formula">COG: y* = &Sigma;(y &middot; &mu;<sub>agg</sub>) / &Sigma;(&mu;<sub>agg</sub>)</span>
+              </div>
+              <div class="chart-container large-chart">
+                <svg id="svg-salida" viewBox="0 0 520 200"></svg>
+              </div>
+              <div class="chart-legend">
+                <span class="leg-item"><span class="leg-box leg-baja"></span> Baja [0-30%]</span>
+                <span class="leg-item"><span class="leg-box leg-media"></span> Media [20-55%]</span>
+                <span class="leg-item"><span class="leg-box leg-alta"></span> Alta [45-80%]</span>
+                <span class="leg-item"><span class="leg-box leg-urgente"></span> Urgente [70-100%]</span>
+                <span class="leg-item"><span class="leg-line leg-cog"></span> Centroide (COG)</span>
+              </div>
+            </div>
+
+            <!-- Mini Tabla de Reglas Disparadas -->
+            <div class="rules-fired-section">
+              <div class="rules-header">
+                <h4 class="section-subtitle">Reglas Disparadas para este Hogar</h4>
+                <span class="rules-count-pill" id="rules-active-count-pill">2 activas</span>
+              </div>
+              <div class="rules-table-wrapper">
+                <table class="rules-table">
+                  <thead>
+                    <tr>
+                      <th>Regla</th>
+                      <th>Condición IF (Gasto &amp; Carencias &amp; Dependencia)</th>
+                      <th>Salida THEN</th>
+                      <th>Fuerza (&alpha;)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rules-tbody">
+                    <!-- Llenado dinámicamente por JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Matriz Completa de las 27 Reglas Difusas -->
+      <div class="card full-width-card mt-8">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="icon-circle icon-docs">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Matriz Completa del Modelo Mamdani (27 Reglas)</h3>
+              <p class="card-subtitle">Combinaciones exhaustivas 3 &times; 3 &times; 3 con monitor en vivo de activación (&alpha; &gt; 0)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="rules-filter-bar full-filter-bar">
+            <input type="text" id="filter-rules-search" placeholder="Filtrar por texto (ej. Urgente, Severo, R05, Vulnerable)..." oninput="filtrarReglasSidebar()" class="sidebar-search-input">
+            <div class="filter-chips">
+              <button class="chip active" id="chip-todas" onclick="filtrarChip('TODAS')">Todas las Reglas (27)</button>
+              <button class="chip chip-active-only" id="chip-activas" onclick="filtrarChip('ACTIVAS')">Solo Activas (<span id="chip-activas-count">2</span>)</button>
+              <button class="chip" id="chip-urgente" onclick="filtrarChip('Urgente')">Urgente</button>
+              <button class="chip" id="chip-alta" onclick="filtrarChip('Alta')">Alta</button>
+              <button class="chip" id="chip-media" onclick="filtrarChip('Media')">Media</button>
+              <button class="chip" id="chip-baja" onclick="filtrarChip('Baja')">Baja</button>
+            </div>
+          </div>
+
+          <div class="rules-grid-full" id="sidebar-rules-list">
+            <!-- Se llena dinámicamente con las 27 reglas -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       SECCIÓN 4.5: MÓDULO DE MACHINE LEARNING SUPERVISADO (DATASET BID / ODS 1)
+       ========================================================================= -->
+  <section class="landing-section" id="machine-learning">
+    <div class="section-container">
+
+      <div class="section-header-center">
+        <span class="section-eyebrow">APRENDIZAJE SUPERVISADO &bull; BID COSTA RICA (KAGGLE)</span>
+        <h2 class="section-title">Módulo de Machine Learning para Clasificación de Pobreza</h2>
+        <p class="section-lead">
+          Clasificación multiclase en 4 niveles de pobreza ODS 1 entrenada sobre <strong>9,557 registros (2,973 hogares únicos)</strong> y 143 variables socioeconómicas del Banco Interamericano de Desarrollo, completando la trilogía junto al Sistema Experto y el Sistema Difuso.
+        </p>
+      </div>
+
+      <!-- KPIs del Dataset y Pipeline -->
+      <div class="ml-kpi-grid">
+        <div class="ml-kpi-card">
+          <span class="ml-kpi-label">Dataset BID / Kaggle</span>
+          <strong class="ml-kpi-value">9,557 &rarr; 2,973</strong>
+          <span class="ml-kpi-sub">Individuos agrupados a hogares (jefes)</span>
+        </div>
+        <div class="ml-kpi-card">
+          <span class="ml-kpi-label">Tarea Supervisada</span>
+          <strong class="ml-kpi-value">4 Clases</strong>
+          <span class="ml-kpi-sub">Extrema &bull; Moderada &bull; Vuln. &bull; No Vuln.</span>
+        </div>
+        <div class="ml-kpi-card">
+          <span class="ml-kpi-label">Preprocesamiento</span>
+          <strong class="ml-kpi-value">Pipeline + SMOTE</strong>
+          <span class="ml-kpi-sub">Imputación, StandardScaler y balanceo</span>
+        </div>
+        <div class="ml-kpi-card">
+          <span class="ml-kpi-label">Métrica Oficial</span>
+          <strong class="ml-kpi-value">Macro F1 &amp; Recall</strong>
+          <span class="ml-kpi-sub">Prioriza detectar pobreza extrema (7.5%)</span>
+        </div>
+      </div>
+
+      <!-- Simulador Interactivo Softmax en Vivo (Pesos Reales entrenados en train.csv) -->
+      <div class="card full-width-card ml-sim-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="icon-circle icon-ml">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Simulador Predictivo en Vivo — Regresión Logística Multinomial (Softmax)</h3>
+              <p class="card-subtitle">Inferencia 100% en navegador usando pesos reales entrenados con pesos balanceados sobre los 2,973 hogares del BID</p>
+            </div>
+          </div>
+          <a href="ml_pobreza_ods1.ipynb" download class="btn btn-primary btn-sm">
+            Descargar Colab ML (.ipynb)
+          </a>
+        </div>
+
+        <div class="card-body">
+          <!-- Presets rápidos de hogares Costa Rica -->
+          <div class="ml-presets-bar">
+            <span class="ml-presets-label">Perfiles de prueba reales:</span>
+            <button type="button" class="ml-preset-btn active" id="ml-preset-1" onclick="cargarCasoML(1)">1. Pobreza Extrema</button>
+            <button type="button" class="ml-preset-btn" id="ml-preset-2" onclick="cargarCasoML(2)">2. Pobreza Moderada</button>
+            <button type="button" class="ml-preset-btn" id="ml-preset-3" onclick="cargarCasoML(3)">3. Hogar Vulnerable</button>
+            <button type="button" class="ml-preset-btn" id="ml-preset-4" onclick="cargarCasoML(4)">4. No Vulnerable</button>
+          </div>
+
+          <div class="ml-sim-grid">
+            <!-- Columna Izquierda: 10 Features Interactivos -->
+            <div class="ml-controls-col">
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-meaneduc">Escolaridad promedio adultos (<code>meaneduc</code>)</label>
+                  <span class="ml-val-pill" id="ml-val-meaneduc">4.5 años</span>
+                </div>
+                <input type="range" id="ml-meaneduc" min="0" max="20" step="0.5" value="4.5" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-dependency">Tasa de dependencia (<code>dependency</code>)</label>
+                  <span class="ml-val-pill" id="ml-val-dependency">2.50</span>
+                </div>
+                <input type="range" id="ml-dependency" min="0" max="6" step="0.1" value="2.5" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-overcrowding">Hacinamiento (<code>overcrowding</code> pers./dorm.)</label>
+                  <span class="ml-val-pill" id="ml-val-overcrowding">3.50</span>
+                </div>
+                <input type="range" id="ml-overcrowding" min="0.3" max="6" step="0.1" value="3.5" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-estado-vivienda">Calidad estructural vivienda (0 mala &ndash; 6 buena)</label>
+                  <span class="ml-val-pill" id="ml-val-estado-vivienda">1 / 6</span>
+                </div>
+                <input type="range" id="ml-estado-vivienda" min="0" max="6" step="1" value="1" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-activos">Activos básicos (refrig., PC, TV, tablet, cel.)</label>
+                  <span class="ml-val-pill" id="ml-val-activos">1 / 5</span>
+                </div>
+                <input type="range" id="ml-activos" min="0" max="5" step="1" value="1" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-slider-row">
+                <div class="ml-slider-head">
+                  <label for="ml-sin-servicios">Carencias críticas (sin agua/luz/baño/piso)</label>
+                  <span class="ml-val-pill" id="ml-val-sin-servicios">2 / 4</span>
+                </div>
+                <input type="range" id="ml-sin-servicios" min="0" max="4" step="1" value="2" class="custom-range" oninput="actualizarPrediccionML()">
+              </div>
+
+              <div class="ml-two-col-mini">
+                <div class="ml-slider-row">
+                  <div class="ml-slider-head">
+                    <label for="ml-hogar-nin">Menores &lt;19 años</label>
+                    <span class="ml-val-pill" id="ml-val-hogar-nin">3</span>
+                  </div>
+                  <input type="range" id="ml-hogar-nin" min="0" max="8" step="1" value="3" class="custom-range" oninput="actualizarPrediccionML()">
+                </div>
+
+                <div class="ml-slider-row">
+                  <div class="ml-slider-head">
+                    <label for="ml-rooms">Habitaciones</label>
+                    <span class="ml-val-pill" id="ml-val-rooms">3</span>
+                  </div>
+                  <input type="range" id="ml-rooms" min="1" max="10" step="1" value="3" class="custom-range" oninput="actualizarPrediccionML()">
+                </div>
+              </div>
+
+              <div class="ml-toggles-row">
+                <label class="ml-toggle-chip">
+                  <input type="checkbox" id="ml-tipovivi1" onchange="actualizarPrediccionML()">
+                  <span>Vivienda propia pagada</span>
+                </label>
+                <label class="ml-toggle-chip">
+                  <input type="checkbox" id="ml-area1" onchange="actualizarPrediccionML()">
+                  <span>Zona Urbana (vs. Rural)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Probabilidades Softmax y Dictamen ML -->
+            <div class="ml-output-col">
+              <div class="ml-prediction-box" id="ml-prediction-box">
+                <span class="ml-pred-kicker">DIAGNÓSTICO DEL MODELO SUPERVISADO</span>
+                <div class="ml-pred-headline">
+                  <strong id="ml-pred-class-name">Clase 1: Pobreza Extrema</strong>
+                  <span class="ml-pred-conf" id="ml-pred-conf">68.4%</span>
+                </div>
+                <p class="ml-pred-policy" id="ml-pred-policy">
+                  Prioridad máxima ODS 1: asignar transferencia monetaria condicionada inmediata y programa de mejoramiento de vivienda.
+                </p>
+              </div>
+
+              <div class="ml-probs-list">
+                <h4 class="ml-sub-heading">Distribución de Probabilidades Softmax P(y = k | x)</h4>
+
+                <div class="ml-prob-item">
+                  <div class="ml-prob-meta"><span>Clase 1 &mdash; Pobreza Extrema</span><strong id="ml-prob-1">0.0%</strong></div>
+                  <div class="ml-prob-track"><div class="ml-prob-bar bar-c1" id="ml-bar-1" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="ml-prob-item">
+                  <div class="ml-prob-meta"><span>Clase 2 &mdash; Pobreza Moderada</span><strong id="ml-prob-2">0.0%</strong></div>
+                  <div class="ml-prob-track"><div class="ml-prob-bar bar-c2" id="ml-bar-2" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="ml-prob-item">
+                  <div class="ml-prob-meta"><span>Clase 3 &mdash; Hogar Vulnerable</span><strong id="ml-prob-3">0.0%</strong></div>
+                  <div class="ml-prob-track"><div class="ml-prob-bar bar-c3" id="ml-bar-3" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="ml-prob-item">
+                  <div class="ml-prob-meta"><span>Clase 4 &mdash; No Vulnerable</span><strong id="ml-prob-4">0.0%</strong></div>
+                  <div class="ml-prob-track"><div class="ml-prob-bar bar-c4" id="ml-bar-4" style="width: 0%;"></div></div>
+                </div>
+              </div>
+
+              <div class="ml-colab-note">
+                <strong>Nota de replicabilidad:</strong> En el cuaderno <code>ml_pobreza_ods1.ipynb</code> (Google Colab) se entrenan y comparan los 5 modelos completos (Regresión Logística, Árbol de Decisión, Random Forest + GridSearchCV, Gradient Boosting y Red Neuronal MLP) con 120+ características y balanceo SMOTE.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Correlaciones Reales + Evaluación en Test Set -->
+      <div class="ml-analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Factores Más Correlacionados con el Nivel Socioeconómico</h3>
+            <p class="card-subtitle">Correlación de Pearson sobre los 2,973 hogares de <code>train.csv</code> (+ protege, &minus; aumenta pobreza)</p>
+          </div>
+          <div class="card-body">
+            <div class="ml-corr-list" id="ml-corr-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Impacto del Balanceo de Clases (Test Set Real, n = 595)</h3>
+            <p class="card-subtitle">Por qué evaluamos con Macro F1 y Recall en lugar de solo Accuracy</p>
+          </div>
+          <div class="card-body">
+            <div class="ml-table-wrap">
+              <table class="ml-table">
+                <thead>
+                  <tr>
+                    <th>Configuración Softmax</th>
+                    <th>Macro F1</th>
+                    <th>Macro Recall</th>
+                    <th>Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sin balanceo (sesgo a Clase 4)</td>
+                    <td>0.3951</td>
+                    <td>0.3737</td>
+                    <td><strong>69.53%</strong></td>
+                  </tr>
+                  <tr class="ml-row-highlight">
+                    <td><strong>Con pesos balanceados</strong></td>
+                    <td><strong>0.4122</strong></td>
+                    <td><strong>0.4442 (+7.1 pp)</strong></td>
+                    <td>58.08%</td>
+                  </tr>
+                  <tr>
+                    <td>Modelo compacto Web (10 vars)</td>
+                    <td>0.3844</td>
+                    <td>0.4239</td>
+                    <td>58.59%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ml-insight-text">
+              Sin balanceo, el modelo alcanza mayor <em>Accuracy</em> global porque clasifica casi todo como <strong>No Vulnerable</strong> (65.7% del dataset), pero falla en detectar hogares vulnerables. Al balancear clases (o usar <strong>SMOTE</strong> en Colab), el <strong>Macro Recall</strong> sube en +7.1 puntos porcentuales y el <strong>Macro F1</strong> mejora de forma consistente.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Comparativa de los 3 Paradigmas del Curso -->
+      <div class="card full-width-card ml-trilogy-card">
+        <div class="card-header">
+          <h3 class="card-title">Síntesis del Curso: Trilogía de Sistemas Inteligentes para el ODS 1</h3>
+          <p class="card-subtitle">Comparativa arquitectónica de las tres entregas integradas en el Observatorio Socioeconómico</p>
+        </div>
+        <div class="card-body">
+          <div class="ml-table-wrap">
+            <table class="ml-table">
+              <thead>
+                <tr>
+                  <th>Dimensión</th>
+                  <th>1. Sistema Experto (CLIPS)</th>
+                  <th>2. Sistema Difuso (Mamdani)</th>
+                  <th>3. Machine Learning Supervisado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Base de conocimiento</strong></td>
+                  <td>30 reglas deterministas escritas por expertos</td>
+                  <td>27 reglas difusas + funciones de pertenencia</td>
+                  <td>Aprendizaje automático desde 2,973 hogares (143 vars)</td>
+                </tr>
+                <tr>
+                  <td><strong>Manejo de fronteras</strong></td>
+                  <td>Corte binario estricto (efecto acantilado)</td>
+                  <td>Transición continua (grados &alpha; y centroide)</td>
+                  <td>Probabilidades calibradas por clase (Softmax / Ensambles)</td>
+                </tr>
+                <tr>
+                  <td><strong>Escalabilidad</strong></td>
+                  <td>Baja (requiere mantener reglas manualmente)</td>
+                  <td>Media (explosión combinatoria con muchas variables)</td>
+                  <td><strong>Alta</strong> (maneja +100 variables y patrones no lineales)</td>
+                </tr>
+                <tr>
+                  <td><strong>Métrica / Salida</strong></td>
+                  <td>Dictamen categórico + alerta normativa</td>
+                  <td>Índice de Vulnerabilidad Social (0&ndash;100%)</td>
+                  <td>Macro F1-Score, Recall, Matriz de Confusión y P(y = k)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECCIÓN 5: AUDITORÍA Y DICTAMEN SOCIAL OFICIAL
+       ========================================================================= -->
+  <section class="landing-section" id="auditoria">
+    <div class="section-container">
+      
+      <div class="section-header-center">
+        <span class="section-eyebrow">TRAZABILIDAD Y FISCALIZACIÓN</span>
+        <h2 class="section-title">Módulo de Auditoría y Dictamen Social Oficial</h2>
+        <p class="section-lead">
+          Expediente técnico con certificación dual para auditorías públicas, expedientes de hogares del SISFOH y sustentación ante el MIDIS.
+        </p>
+      </div>
+
+      <div class="card full-width-card">
+        <div class="card-body">
+          <div class="audit-toolbar">
+            <div class="audit-toolbar-info">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>Traza técnica completa generada automáticamente con marcas de tiempo y resolución de paradoja:</span>
+            </div>
+            <div class="audit-actions-group">
+              <span class="audit-status-tag" id="audit-copy-status"></span>
+              <button class="btn btn-primary btn-sm" onclick="copiarInforme()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copiar Informe al Portapapeles
+              </button>
+            </div>
+          </div>
+          
+          <pre class="audit-preview full-audit" id="audit-text-preview"></pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PIE DE PÁGINA (FOOTER INSTITUCIONAL)
+       ========================================================================= -->
+  <footer class="landing-footer">
+    <div class="footer-container">
+      
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-badge-pill">
+            <span class="badge-dot-live"></span>
+            <span>ODS 1: Fin de la Pobreza</span>
+          </div>
+          <h3 class="footer-title">Sistemas Inteligentes: Observatorio Socioeconómico</h3>
+          <p class="footer-desc">
+            Desarrollado para el curso de <strong>Sistemas Inteligentes</strong> &bull; Facultad de Ingeniería de Sistemas e Informática (FISI) &bull; Universidad Nacional Mayor de San Marcos.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Recursos del Proyecto</h4>
+          <ul>
+            <li><a href="ml_pobreza_ods1.ipynb" download>Colab Machine Learning (.ipynb)</a></li>
+            <li><a href="sistema_difuso_pobreza_ods1.ipynb" download>Colab Sistema Difuso (.ipynb)</a></li>
+            <li><a href="cse_sistema_experto.clp" download>Reglas del S. Experto (.clp)</a></li>
+            <li><a href="https://github.com/EdsonPerez7/SistemasInteligentes" target="_blank" rel="noopener">Repositorio en GitHub</a></li>
+            <li><a href="https://sistemasinteligentes-unmsm.pages.dev" target="_blank" rel="noopener">Despliegue Cloudflare Pages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#hero">Inicio / Presets</a></li>
+            <li><a href="#comparativa">Comparativa Dual</a></li>
+            <li><a href="#sistema-experto">Sistema Experto</a></li>
+            <li><a href="#sistema-difuso">Sistema Difuso</a></li>
+            <li><a href="#machine-learning">Machine Learning</a></li>
+            <li><a href="#auditoria">Auditoría MIDIS</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Universidad Nacional Mayor de San Marcos &bull; FISI &bull; Todos los derechos reservados.</p>
+        <p class="footer-subtext">Diseñado para la investigación y la optimización de políticas públicas de focalización social.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
